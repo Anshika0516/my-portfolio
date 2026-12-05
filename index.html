@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AURA - Adaptive User Resilience & Analytics, an AI and machine learning based productivity analytics project.">
+    <title>AURA | AI-Powered Productivity Analytics</title>
+
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #F5F1E8;
+        color: #24352B;
+        line-height: 1.7;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 1150px;
+        margin: auto;
+    }
+
+    /* NAVBAR */
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 0;
+    }
+
+    .logo {
+        font-size: 27px;
+        font-weight: bold;
+        color: #234C3A;
+        letter-spacing: 2px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 25px;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: #526457;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+        color: #28704D;
+    }
+
+    /* HERO */
+    .hero {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        padding: 70px 0;
+    }
+
+    .hero-content {
+        max-width: 780px;
+    }
+
+    .tag {
+        display: inline-block;
+        color: #315C43;
+        background: #E3EBDD;
+        border: 1px solid #B8CBB8;
+        padding: 8px 15px;
+        border-radius: 30px;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 7vw, 76px);
+        line-height: 1.1;
+        margin-bottom: 20px;
+        color: #24352B;
+    }
+
+    .gradient-text {
+        background: linear-gradient(90deg, #285B40, #8A7952);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .hero p {
+        color: #647266;
+        font-size: 17px;
+        max-width: 650px;
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 13px 23px;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .btn-primary {
+        background: #285B40;
+        color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+        background: #1D4530;
+        transform: translateY(-3px);
+    }
+
+    .btn-outline {
+        border: 1px solid #829584;
+        color: #315C43;
+    }
+
+    .btn-outline:hover {
+        background: #E3EBDD;
+    }
+
+    /* SECTIONS */
+    section {
+        padding: 85px 0;
+    }
+
+    .section-heading {
+        font-size: 34px;
+        margin-bottom: 15px;
+        color: #24352B;
+    }
+
+    .section-description {
+        color: #647266;
+        max-width: 700px;
+        margin-bottom: 35px;
+    }
+
+    .accent {
+        color: #39734F;
+    }
+
+    /* ABOUT */
+    .about-box {
+        background: #FFFCF5;
+        border: 1px solid #DEDCCF;
+        border-radius: 16px;
+        padding: 30px;
+    }
+
+    .about-box p {
+        color: #58675B;
+        margin-bottom: 15px;
+    }
+
+    /* CARDS */
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .card {
+        background: #FFFCF5;
+        border: 1px solid #DEDCCF;
+        border-radius: 14px;
+        padding: 25px;
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        border-color: #70977A;
+        box-shadow: 0 8px 24px rgba(40, 91, 64, 0.08);
+    }
+
+    .card h3 {
+        color: #315C43;
+        margin-bottom: 12px;
+    }
+
+    .card p {
+        color: #647266;
+        font-size: 14px;
+    }
+
+    /* TECHNOLOGIES */
+    .tech-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .tech {
+        background: #E6EBDD;
+        border: 1px solid #C7D2C2;
+        color: #315C43;
+        padding: 10px 17px;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    /* INPUT METRICS */
+    .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .metric {
+        background: #FFFCF5;
+        padding: 14px;
+        border-radius: 8px;
+        color: #526457;
+        border: 1px solid #DEDCCF;
+        font-size: 14px;
+    }
+
+    /* SCREENSHOTS */
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+    }
+
+    .gallery-item {
+        background: #FFFCF5;
+        border: 1px solid #DEDCCF;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .gallery-item img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .gallery-item h3 {
+        padding: 14px;
+        color: #315C43;
+        font-size: 16px;
+    }
+
+    /* WORKFLOW */
+    .workflow {
+        border-left: 2px solid #548363;
+        padding-left: 25px;
+    }
+
+    .workflow-item {
+        margin-bottom: 25px;
+    }
+
+    .workflow-item h3 {
+        color: #315C43;
+        margin-bottom: 5px;
+    }
+
+    .workflow-item p {
+        color: #647266;
+    }
+
+    /* FOOTER */
+    footer {
+        border-top: 1px solid #DEDCCF;
+        padding: 30px 0;
+        text-align: center;
+        color: #718073;
+        font-size: 14px;
+    }
+
+    footer a {
+        color: #315C43;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+        .nav-links {
+            display: none;
+        }
+
+        .cards,
+        .metrics,
+        .gallery {
+            grid-template-columns: 1fr;
+        }
+
+        .hero {
+            min-height: 70vh;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .section-heading {
+            font-size: 28px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAVBAR -->
+        <nav>
+            <div class="logo">AURA.</div>
+
+            <ul class="nav-links">
+                <li><a href="#skills">My Skills</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#developer">Developer</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#screenshots">Screenshots</a></li>
+                <li><a href="#contact">Links</a></li>
+            </ul>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <header class="hero">
+            <div class="hero-content">
+
+                <span class="tag">AI / Machine Learning Project</span>
+
+                <h1>
+                    Meet <span class="gradient-text">AURA</span><br>
+                    Understand Your Productivity.
+                </h1>
+
+                <p>
+                    Adaptive User Resilience & Analytics is an AI-powered
+                    productivity analytics application designed to analyze
+                    user habits, productivity patterns and burnout-related
+                    indicators through machine learning.
+                </p>
+
+                <div class="buttons">
+                    <a class="btn btn-primary"
+                       href="https://adaptive-user-resilience-analytics.streamlit.app/"
+                       target="_blank">
+                        Live Demo ↗
+                    </a>
+
+                    <a class="btn btn-outline"
+                       href="https://github.com/Anshika0516/AURA"
+                       target="_blank">
+                        View GitHub ↗
+                    </a>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <h2 class="section-heading">
+                About <span class="accent">AURA</span>
+            </h2>
+
+            <p class="section-description">
+                Understanding the project and the problem it addresses.
+            </p>
+
+            <div class="about-box">
+                <p>
+                    AURA stands for Adaptive User Resilience & Analytics.
+                    It is an individual AI/ML project built to explore the
+                    relationship between everyday habits and productivity.
+                </p>
+
+                <p>
+                    The application uses user-provided lifestyle and
+                    productivity information to generate machine-learning
+                    based insights and guidance.
+                </p>
+
+                <p>
+                    Its goal is to help users understand their patterns
+                    and make more informed productivity decisions.
+                </p>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="features">
+            <h2 class="section-heading">
+                Key <span class="accent">Features</span>
+            </h2>
+
+            <p class="section-description">
+                Main modules available in the AURA application.
+            </p>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>User Authentication</h3>
+                    <p>
+                        Login and authentication functionality
+                        for accessing the application.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Productivity Analysis</h3>
+                    <p>
+                        Uses user input data and machine learning
+                        predictions to analyze productivity.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Burnout Analysis</h3>
+                    <p>
+                        Examines burnout-related indicators
+                        using the application's ML model.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Treatment & Guidance</h3>
+                    <p>
+                        Provides guidance based on the application's
+                        analysis results.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>History & Trends</h3>
+                    <p>
+                        Allows users to review previous analysis
+                        records and observe trends.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Admin Panel</h3>
+                    <p>
+                        Includes an administrative section
+                        within the application.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TECHNOLOGY -->
+        <section id="technology">
+            <h2 class="section-heading">
+                Technology <span class="accent">Stack</span>
+            </h2>
+
+            <p class="section-description">
+                Technologies and libraries used in the project.
+            </p>
+
+            <div class="tech-list">
+                <span class="tech">Python</span>
+                <span class="tech">Streamlit</span>
+                <span class="tech">Pandas</span>
+                <span class="tech">NumPy</span>
+                <span class="tech">Scikit-learn</span>
+                <span class="tech">Joblib</span>
+                <span class="tech">Machine Learning</span>
+            </div>
+        </section>
+
+<!-- MY SKILLS -->
+<section id="skills">
+    <h2 class="section-heading">
+        My Technical <span class="accent">Skills</span>
+    </h2>
+
+    <p class="section-description">
+        Technologies and tools I have learned and worked with.
+    </p>
+
+    <div class="tech-list">
+        <span class="tech">Python</span>
+        <span class="tech">SQL</span>
+        <span class="tech">Pandas</span>
+        <span class="tech">NumPy</span>
+        <span class="tech">Machine Learning</span>
+        <span class="tech">Scikit-learn</span>
+        <span class="tech">Streamlit</span>
+        <span class="tech">GitHub</span>
+        <span class="tech">HTML</span>
+        <span class="tech">CSS</span>
+    </div>
+</section>
+
+        <!-- INPUT METRICS -->
+        <section id="metrics">
+            <h2 class="section-heading">
+                15 User <span class="accent">Input Metrics</span>
+            </h2>
+
+            <p class="section-description">
+                AURA collects the following user-provided parameters
+                for its analysis.
+            </p>
+
+            <div class="metrics">
+                <div class="metric">01. Sleep Hours</div>
+                <div class="metric">02. Stress Level</div>
+                <div class="metric">03. Screen Time</div>
+                <div class="metric">04. Workload</div>
+                <div class="metric">05. Break Frequency</div>
+                <div class="metric">06. Mood Score</div>
+                <div class="metric">07. Study Hours</div>
+                <div class="metric">08. Focus Sessions</div>
+                <div class="metric">09. Energy Level</div>
+                <div class="metric">10. Task Completion Rate</div>
+                <div class="metric">11. Social Media Time</div>
+                <div class="metric">12. Physical Activity</div>
+                <div class="metric">13. Water Intake</div>
+                <div class="metric">14. Deadline Pressure</div>
+                <div class="metric">15. Heart Rate</div>
+            </div>
+        </section>
+
+        <!-- WORKFLOW -->
+        <section id="workflow">
+            <h2 class="section-heading">
+                How AURA <span class="accent">Works</span>
+            </h2>
+
+            <p class="section-description">
+                A simplified overview of the application's workflow.
+            </p>
+
+            <div class="workflow">
+
+                <div class="workflow-item">
+                    <h3>01 — User Login</h3>
+                    <p>User accesses the application through authentication.</p>
+                </div>
+
+                <div class="workflow-item">
+                    <h3>02 — Data Input</h3>
+                    <p>User enters lifestyle and productivity information.</p>
+                </div>
+
+                <div class="workflow-item">
+                    <h3>03 — ML Processing</h3>
+                    <p>Loaded machine learning models process the input data.</p>
+                </div>
+
+                <div class="workflow-item">
+                    <h3>04 — Results</h3>
+                    <p>The application displays productivity and burnout-related analysis.</p>
+                </div>
+
+                <div class="workflow-item">
+                    <h3>05 — Guidance & History</h3>
+                    <p>Users can explore guidance and review previous analysis records.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SCREENSHOTS -->
+        <section id="screenshots">
+            <h2 class="section-heading">
+                Project <span class="accent">Screenshots</span>
+            </h2>
+
+            <p class="section-description">
+                A look at the actual AURA application interface.
+            </p>
+
+            <div class="gallery">
+
+                <div class="gallery-item">
+                    <img src="assets/images/Login.png" alt="AURA login page">
+                    <h3>Login Page</h3>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="assets/images/Home.png" alt="AURA home page">
+                    <h3>Home Dashboard</h3>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="assets/images/Analysis.png" alt="AURA analysis page">
+                    <h3>Analysis Inputs</h3>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="assets/images/Results.png" alt="AURA analysis results">
+                    <h3>Analysis Results</h3>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="assets/images/Analytics.png" alt="AURA analytics page">
+                    <h3>Analytics</h3>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="assets/images/Treatment.png" alt="AURA guidance page">
+                    <h3>Treatment & Guidance</h3>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="assets/images/History.png" alt="AURA history page">
+                    <h3>History & Trends</h3>
+                </div>
+
+            </div>
+        </section>
+
+<!-- DEVELOPER SECTION -->
+<section id="developer">
+    <h2 class="section-heading">
+        About the <span class="accent">Developer</span>
+    </h2>
+
+    <p class="section-description">
+        The person behind AURA.
+    </p>
+
+    <div class="about-box">
+        <img
+    src="assets/images/My logo.png"
+    alt="Anshika Logo"
+    style="width:120px; height:120px; object-fit:contain; margin-bottom:20px;"
+>
+
+<h3 class="accent" style="font-size:24px; margin-bottom:15px;">
+</h3>
+
+        <p>
+            I am a Computer Science Engineering student with an
+            interest in Python, Data Science and Machine Learning.
+        </p>
+
+        <p>
+            I developed AURA as an individual project to apply
+            my knowledge of Python, data processing and machine
+            learning in a practical application.
+        </p>
+
+        <p>
+            My contribution includes project development,
+            application functionality, integration of machine
+            learning models and project documentation.
+        </p>
+    </div>
+
+<div class="buttons" style="margin-top:25px;">
+
+    <a class="btn btn-primary"
+       href="https://www.linkedin.com/in/anshika-cse/"
+       target="_blank"
+       rel="noopener noreferrer">
+        Connect on LinkedIn ↗
+    </a>
+
+    <a class="btn btn-outline"
+       href="mailto:anshika10600@gmail.com">
+        Email Me ✉
+    </a>
+
+</div>
+
+</section>
+
+        <!-- CONTACT / LINKS -->
+        <section id="contact">
+            <h2 class="section-heading">
+                Explore <span class="accent">AURA</span>
+            </h2>
+
+            <p class="section-description">
+                Try the live application or explore its source code.
+            </p>
+
+            <div class="buttons">
+                <a class="btn btn-primary"
+                   href="https://adaptive-user-resilience-analytics.streamlit.app/"
+                   target="_blank">
+                    Open Live Project ↗
+                </a>
+
+                <a class="btn btn-outline"
+                   href="https://github.com/Anshika0516/AURA"
+                   target="_blank">
+                    GitHub Repository ↗
+                </a>
+            </div>
+
+            <p style="color:#9297ad; font-size:13px; margin-top:25px;">
+                Note: AURA provides productivity-related insights.
+                It is not a medical or psychological diagnostic tool.
+            </p>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>Designed & Developed by Anshika | AURA Project</p>
+            <p>AI • Machine Learning • Python</p>
+        </div>
+    </footer>
+
+</body>
+</html>
